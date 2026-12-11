@@ -1,57 +1,79 @@
-# Project 01 – SauceDemo
+# Project 01 – SauceDemo QA Testing & Reporting
 
-## Project Overview
+## 1. Project Overview
 
-This project covers QA testing of the SauceDemo e-commerce application. Testing includes validating core user workflows, documenting defects, tracking execution results, and building a reporting dashboard to summarize test coverage and outcomes.
+This project demonstrates a structured Quality Assurance (QA) testing environment built around the SauceDemo e-commerce application.
 
-The project is organized to represent a structured QA testing environment, with dedicated directories for UI testing, API testing, database validation, test data, documentation, and reporting.
+The project covers functional testing, test case management, defect tracking, execution reporting, and the development of a Python-based QA reporting dashboard.
 
-## Project Structure
+TestLink is used to organize test plans, test suites, test cases, and execution results. A custom Streamlit application integrates with TestLink through its XML-RPC API to retrieve execution data and calculate QA metrics.
+
+The overall objective is to demonstrate practical QA processes, test management, API integration, and reporting capabilities within a single portfolio project.
+
+## 2. Project Structure
 
 ```text
-Project-01-SauceDemo/
+project-01-SauceDemo/
 │
 ├── api-tests/
+│
 ├── database/
+│
 ├── docs/
+│
+│
 ├── reports/
 │   └── qa_test_analyzer/
 │       ├── app.py
-│       └── main.py
+│       ├── main.py
+│       ├── testlink_data.py
+│       └── data/
+│           └── TEST_CASE_IMPORT_12032026.csv
+│
 ├── test-data/
 │   ├── test_case_data.py
 │   └── defect_data.py
+│
 └── ui-tests/
 ```
 
 ### Directory Descriptions
 
-- **api-tests/** – API testing scripts and related test resources.
-- **database/** – Database validation scripts and queries.
-- **docs/** – Test plans, test cases, and project documentation.
-- **reports/** – QA reporting tools and test execution summaries.
-- **test-data/** – Test case execution data and defect tracking data.
-- **ui-tests/** – User interface test scripts and related resources.
+| Directory / File | Description |
+|---|---|
+| `api-tests/` | API testing scripts and supporting resources. |
+| `database/` | Database validation scripts and SQL queries. |
+| `docs/` | Project documentation and setup instructions. |
+| `reports/` | QA reporting applications and execution summaries. |
+| `reports/qa_test_analyzer/` | Streamlit-based QA reporting application. |
+| `test-data/` | Supporting test case and defect data. |
+| `ui-tests/` | User interface testing scripts and resources. |
+| `app.py` | Streamlit dashboard and presentation layer. |
+| `main.py` | Test status grouping and QA metrics calculations. |
+| `testlink_data.py` | TestLink XML-RPC API integration and data transformation. |
 
-## Application Under Test
+## 3. Application Under Test
 
 **Application:** SauceDemo
 
 **Website:** https://www.saucedemo.com/
 
-SauceDemo is an e-commerce demonstration application used to practice testing common online shopping workflows, including authentication, product browsing, cart management, and checkout.
+SauceDemo is an e-commerce demonstration application used to practice testing common online shopping workflows.
 
-## Testing Objectives
+Primary application functionality includes authentication, product browsing, shopping cart management, and checkout.
+
+## 4. Testing Objectives
 
 - Validate critical application workflows and functionality.
 - Identify, document, and track software defects.
-- Evaluate application behavior under different test conditions.
 - Verify expected results against actual application behavior.
-- Demonstrate structured QA processes and reporting practices.
+- Evaluate application behavior under positive and negative test conditions.
+- Maintain structured test documentation and execution records.
+- Demonstrate QA reporting, test management, and quality improvement practices.
 
-## Testing Scope
+## 5. Testing Scope
 
-Testing activities will focus on the following areas:
+Testing activities focus on the following application areas:
 
 - User authentication and login.
 - Product inventory and product details.
@@ -60,98 +82,230 @@ Testing activities will focus on the following areas:
 - Input validation and error handling.
 - Application navigation and usability.
 
-## Testing Approach
+## 6. Testing Approach
 
-Testing will follow a structured approach incorporating:
+Testing follows a structured approach incorporating:
 
-- **Functional Testing:** Verify application features against expected behavior.
-- **Regression Testing:** Confirm existing functionality remains intact following changes.
+- **Functional Testing:** Verify application functionality against documented requirements and expected behavior.
+- **Regression Testing:** Confirm existing functionality continues to operate following changes.
 - **Negative Testing:** Evaluate application behavior with invalid or unexpected inputs.
 - **Exploratory Testing:** Identify potential defects through unscripted testing.
 - **Defect Management:** Document defects, severity, priority, and resolution status.
 - **Test Management:** Organize test plans, suites, test cases, and execution activities using TestLink.
-- **Test Reporting:** Track execution results and summarize overall testing progress.
+- **Test Reporting:** Track execution results and summarize testing progress through the reporting dashboard.
 
-## Test Management
+## 7. Test Management – TestLink
 
-Test planning and test case management are handled using TestLink, deployed locally through Docker.
+Test planning and test case management are handled using TestLink, deployed locally through Docker Compose.
 
-The TestLink environment is configured to support structured test documentation and execution management.
+### Current TestLink Configuration
 
-Current test management setup includes:
+| Component | Configuration |
+|---|---|
+| Test Project | SauceDemo Web Application |
+| Test Plan | SauceDemo Regression Test Plan |
+| Test Suite | 01 - Login & Authentication |
+| Initial Test Case | SD-1 – Verify successful login with valid credentials |
+| Build | SauceDemo Build 1.0 |
+| Execution Result | PASS |
 
-- **Test Project:** SauceDemo Web Application
-- **Test Plan:** SauceDemo Regression Test Plan
-- **Test Suite:** 01 - Login & Authentication
-- **Test Cases:** Initial functional login test case documented with execution steps and expected results.
-- **User Access:** Separate Guest account configured for read-only project access.
+TestLink is used to:
 
-TestLink is used to organize test cases, document execution steps, define expected results, and manage test execution.
+- Organize test projects and test suites.
+- Document test cases, execution steps, and expected results.
+- Assign test cases to test plans.
+- Manage builds and execution activities.
+- Record and review test execution results.
 
-Future enhancements will include integrating TestLink data with the QA reporting dashboard to automatically reflect test case development and execution results.
+### Portfolio Viewer Access
 
-## Accessing TestLink
+A dedicated `portfolio_viewer` Guest account has been configured for read-only project review.
+
+- **Username:** `portfolio_viewer`
+- **Role:** Guest (read-only)
+- **Password:** Provided separately for demonstration access.
+
+Administrator credentials and passwords are not stored in this repository.
+
+**Access limitation:** TestLink currently runs locally and is not publicly accessible. Secure remote hosting may be considered as a future enhancement.
+
+## 8. TestLink API Integration & QA Reporting
+
+The project includes a custom Python reporting application built with Streamlit.
+
+The application integrates with TestLink through its XML-RPC API, retrieving test cases assigned to the configured test plan and their latest execution results for the selected build.
+
+This replaces manually maintained execution results as the primary source for the dashboard's test execution metrics.
+
+### Integration Architecture
+
+```text
+TestLink
+   |
+   v
+XML-RPC API
+   |
+   v
+testlink_data.py
+   |
+   v
+main.py
+   |
+   v
+app.py
+   |
+   v
+Streamlit QA Dashboard
+```
+
+### Component Responsibilities
+
+| Component | Responsibility |
+|---|---|
+| TestLink | Test management and execution tracking. |
+| XML-RPC API | Provides access to TestLink project and execution data. |
+| `testlink_data.py` | Retrieves and normalizes TestLink data. |
+| `main.py` | Groups test statuses and calculates QA metrics. |
+| `app.py` | Displays test execution summaries and reporting tables. |
+| Streamlit | Provides the interactive reporting interface. |
+
+### Current Integration Features
+
+- Retrieve test cases assigned to a TestLink test plan.
+- Retrieve the latest execution result for each assigned test case.
+- Filter execution results using the configured build.
+- Normalize TestLink execution statuses.
+- Calculate passed, failed, skipped, and unknown test counts.
+- Calculate pass and failure rates.
+- Display live TestLink execution data through Streamlit.
+
+### Execution Status Mapping
+
+| TestLink Status | Dashboard Status |
+|---|---|
+| `p` | PASS |
+| `f` | FAIL |
+| `b` | BLOCKED |
+| `n` | UNKNOWN |
+
+Unsupported or unrecognized statuses are also categorized as UNKNOWN.
+
+### Dashboard Behavior
+
+The dashboard retrieves TestLink data whenever the Streamlit application reruns.
+
+Refreshing the browser or rerunning the application triggers another API request, allowing updated test cases and execution results to appear without manually updating Python test data.
+
+The application does not currently poll TestLink continuously in the background.
+
+**Current implementation note:** Test plan and build IDs are configured directly in the integration module. Priority and severity fields currently use placeholder values, and defect reporting still uses supporting local test data.
+
+## 9. Accessing the Local Environment
 
 TestLink is deployed locally using Docker Compose.
 
 ### Local Environment
 
-- **Application URL:** http://localhost:8090
-- **Deployment:** Docker Compose
-- **Database:** MySQL 8.4
-- **Application Runtime:** PHP 8.3
+| Component | Configuration |
+|---|---|
+| Application URL | http://localhost:8090 |
+| Deployment | Docker Compose |
+| Database | MySQL 8.4 |
+| Application Runtime | PHP 8.3 |
+| Reporting Application | Streamlit |
+| TestLink API | XML-RPC |
 
-### Getting Started
+### Starting TestLink
 
-1. Clone or download the project repository.
-2. Ensure Docker Desktop is installed and running.
-3. Navigate to the local TestLink deployment directory.
-4. Start the environment using Docker Compose:
+1. Install and start Docker Desktop.
+2. Navigate to the local TestLink deployment directory.
+3. Start the Docker Compose environment:
 
-   ```bash
-   docker compose up -d
-   ```
+```powershell
+docker compose up -d
+```
 
-5. Open http://localhost:8090 in your browser.
-6. Log in using a configured TestLink account.
+4. Open TestLink:
 
-### Portfolio Viewer Credentials
+`http://localhost:8090`
 
-A dedicated Guest account is configured for reviewing the SauceDemo TestLink project.
+5. Log in using a configured TestLink account.
 
-- **Username:** `portfolio_viewer`
-- **Password:** Provided separately for demonstration access.
-- **Role:** Guest (read-only)
-- **Permissions:** View test projects, test suites, test cases, and documented test steps.
+### Starting the Reporting Dashboard
 
-The Guest account does not have administrative permissions or the ability to delete project data.
+Navigate to the reporting application directory:
 
-For security, passwords and administrator credentials are not stored in this repository.
+```powershell
+cd project-01-SauceDemo/reports/qa_test_analyzer
+```
 
-**Access limitation:** TestLink is currently hosted locally and is not publicly accessible. Remote portfolio access may be configured as a future enhancement.
+Install the Python dependencies if necessary:
 
-## Tools & Technologies
+```powershell
+python -m pip install streamlit pandas
+```
 
-- **Python** – Test scripting and reporting logic.
-- **Playwright** – Browser automation and UI testing.
-- **Streamlit** – QA Test Case Explorer reporting dashboard.
-- **Pandas** – Test data organization and reporting.
-- **TestLink** – Test planning, test case management, and execution tracking.
-- **Docker** – Local containerized TestLink deployment.
-- **MySQL** – TestLink database management.
-- **PHP 8.3** – TestLink application runtime.
-- **Git / GitHub** – Version control and project management.
-- **SQL** – Database querying and validation.
-- **Postman** – API testing.
+Configure the TestLink API key in PowerShell:
 
-## Test Management & Reporting Roadmap
+```powershell
+$env:TESTLINK_API_KEY = Read-Host "Enter your TestLink API key"
+```
 
-Planned enhancements to the project include:
+Start the dashboard:
 
-- Integrate the Streamlit reporting dashboard with TestLink data.
-- Automatically retrieve test cases and execution results from TestLink.
-- Reduce reliance on manually maintained test data.
-- Generate updated QA metrics and execution summaries.
-- Establish repeatable TestLink database backups and data exports.
-- Preserve test plans, suites, cases, execution history, and supporting configuration.
-- Explore secure remote hosting to allow external portfolio reviewers to access the TestLink environment.
+```powershell
+python -m streamlit run app.py
+```
+
+Open the dashboard:
+
+`http://localhost:8501`
+
+**Important:** The API key must be configured in the same PowerShell session used to launch Streamlit. Never commit API credentials to Git.
+
+For complete installation, configuration, and troubleshooting instructions, see [TESTLINK_SETUP.md](../../TESTLINK_SETUP.md).
+
+## 10. Tools & Technologies
+
+| Technology | Purpose |
+|---|---|
+| Python | Test scripting, API integration, and reporting logic. |
+| Playwright | Browser automation and UI testing. |
+| Streamlit | Interactive QA reporting dashboard. |
+| Pandas | Test data organization and reporting. |
+| TestLink | Test planning, case management, and execution tracking. |
+| XML-RPC | TestLink API communication. |
+| Docker | Local containerized TestLink deployment. |
+| MySQL | TestLink database management. |
+| PHP 8.3 | TestLink application runtime. |
+| SQL | Database querying and validation. |
+| Postman | API testing. |
+| Git / GitHub | Version control and project management. |
+
+## 11. Future Development Roadmap
+
+Planned enhancements include:
+
+- **Dynamic Configuration:** Replace hardcoded TestLink test plan and build IDs with configurable selections.
+- **Test Case Metadata:** Retrieve actual priority, severity, and other test case attributes from TestLink.
+- **Execution History:** Track historical execution results and display trends over time.
+- **Defect Integration:** Retrieve and report defect information through TestLink or its associated issue tracking system.
+- **Automated Refresh:** Introduce scheduled polling or configurable dashboard refresh intervals.
+- **Data Protection:** Establish repeatable database backups, data exports, and restoration procedures.
+- **Remote Access:** Explore secure hosting options for external portfolio reviewers.
+
+## 12. Project Status
+
+The initial TestLink integration is operational.
+
+The project has successfully demonstrated:
+
+- Local TestLink deployment using Docker Compose.
+- Test project, plan, suite, and test case configuration.
+- Test execution and result recording.
+- XML-RPC API authentication and data retrieval.
+- Python-based API data transformation.
+- Separation of data retrieval from metrics calculations.
+- Live execution reporting through Streamlit.
+
+Development will continue as additional test cases, execution scenarios, reporting capabilities, and automation are introduced.
