@@ -24,7 +24,7 @@ Each project provides an opportunity to showcase not only the technical executio
 
 | Project | Testing Focus |
 |---|---|
-| Project 01 — SauceDemo | E-commerce Functional QA |
+| Project 01 — SauceDemo | E-commerce Functional QA, Test Management & Reporting |
 | Project 02 — OrangeHRM | Business Workflow Testing |
 | Project 03 — The Internet | UI Testing & Automation |
 
